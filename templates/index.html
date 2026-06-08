@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero-grid">
+    <div class="hero-left">
+        <span class="tag">✨ AI-Powered Resume Intelligence</span>
+
+        <h1>Smarter Resumes.<br>Better Careers.</h1>
+
+        <p>
+            Get AI-driven insights, match job roles, improve your skills,
+            and stand out in the competitive job market.
+        </p>
+
+        <div class="hero-stats">
+            <div class="stat-card">🎯 <b>Job Match</b><span>Semantic Fit</span></div>
+            <div class="stat-card">🛡️ <b>ATS Friendly</b><span>Optimized</span></div>
+            <div class="stat-card">💼 <b>Career Guide</b><span>Personalized</span></div>
+        </div>
+
+        <img class="hero-img" src="{{ url_for('static', filename='images/hero.png') }}" alt="Hero Image">
+    </div>
+
+    <div class="upload-card glass3d">
+        <h2>Start Resume Analysis</h2>
+        <p class="muted">Supported formats: PDF, DOCX, TXT</p>
+
+        <form id="analyzeForm">
+            <label class="drop-zone" id="dropZone">
+                <input type="file" name="resume" id="resumeInput" accept=".pdf,.docx,.txt" required>
+                <div class="upload-icon">☁️</div>
+                <strong id="fileName">Drop or choose resume</strong>
+                <span>Your resume will be parsed securely</span>
+            </label>
+
+            <div id="resumePreviewPanel" class="resume-preview hidden">
+                <div class="preview-header">
+                    <span>👁 Resume Preview</span>
+                    <a id="openResume" target="_blank">Open</a>
+                </div>
+                <iframe id="resumePreview"></iframe>
+            </div>
+
+            <label class="input-label">Job Description</label>
+            <textarea name="job_description" placeholder="Paste job description here..." required></textarea>
+
+            <button type="submit">Analyze Resume →</button>
+        </form>
+    </div>
+</section>
+
+<section id="result" class="results hidden">
+    <div class="kpi-grid">
+        <div class="kpi-card"><p>Final Score</p><h2 id="finalScore">0</h2></div>
+        <div class="kpi-card"><p>Similarity</p><h2 id="similarityScore">0%</h2></div>
+        <div class="kpi-card"><p>Suitability</p><h2 id="suitabilityLabel">-</h2></div>
+        <div class="kpi-card"><p>Skills Found</p><h2 id="skillCount">0</h2></div>
+    </div>
+
+    <div class="dashboard-top">
+        <div class="ats-card glass3d">
+            <div class="ats-circle" id="atsCircle">
+                <div class="ats-inner">
+                    <h2 id="atsScore">0%</h2>
+                    <p>ATS Score</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel glass3d">
+            <h3>Score Breakdown</h3>
+            <canvas id="scoreChart"></canvas>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="panel glass3d">
+            <h3>Extracted Skills</h3>
+            <div id="skillsBox" class="chips"></div>
+        </div>
+
+        <div class="panel glass3d">
+            <h3>Missing Skills</h3>
+            <div id="missingSkillsBox" class="chips"></div>
+        </div>
+    </div>
+
+    <div class="panel glass3d">
+        <h3>Recommendations</h3>
+        <ul id="recommendationsList"></ul>
+    </div>
+
+    <div class="panel glass3d">
+        <h3>Explainable AI Output</h3>
+        <ul id="explainList"></ul>
+    </div>
+
+    <div class="panel glass3d">
+        <h3>AI Summary</h3>
+        <p id="summaryText"></p>
+        <a id="reportLink" class="download-btn" target="_blank">Download PDF Report</a>
+    </div>
+</section>
+
+{% endblock %}

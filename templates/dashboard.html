@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-header">
+    <span class="tag">📊 Resume Intelligence Dashboard</span>
+    <h1>Candidate Fit Analysis</h1>
+    <p>ATS score, semantic match, skill gaps, recommendations, and explainable AI output.</p>
+</section>
+
+<section id="dashboardEmpty" class="panel glass3d">
+    <h2>No analysis available</h2>
+    <p class="muted">Analyze a resume first to view dashboard insights.</p>
+    <a href="/" class="download-btn">Start Resume Analysis</a>
+</section>
+
+<section id="dashboardContent" class="hidden">
+
+    <div class="dashboard-top">
+        <div class="ats-card glass3d">
+            <h3>Live ATS Meter</h3>
+            <div class="ats-circle" id="dashAtsCircle">
+                <div class="ats-inner">
+                    <h2 id="dashAtsScore">0%</h2>
+                    <p>ATS Score</p>
+                </div>
+            </div>
+            <p class="muted">Measures semantic fit, skills, experience, projects, and resume structure.</p>
+        </div>
+
+        <div class="kpi-grid dashboard-kpis">
+            <div class="kpi-card"><p>Final Score</p><h2 id="dashFinalScore">0</h2></div>
+            <div class="kpi-card"><p>Similarity</p><h2 id="dashSimilarity">0%</h2></div>
+            <div class="kpi-card"><p>Suitability</p><h2 id="dashSuitability">-</h2></div>
+            <div class="kpi-card"><p>Skills Found</p><h2 id="dashSkillsCount">0</h2></div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="panel glass3d">
+            <h3>Score Breakdown</h3>
+            <canvas id="dashboardScoreChart"></canvas>
+        </div>
+
+        <div class="panel glass3d">
+            <h3>Resume vs Job Description</h3>
+            <div class="metric-row"><span>Keyword Score</span><b id="keywordScore">0%</b></div>
+            <div class="progress"><span id="keywordBar"></span></div>
+
+            <div class="metric-row"><span>Semantic Score</span><b id="semanticScore">0%</b></div>
+            <div class="progress"><span id="semanticBar"></span></div>
+
+            <div class="metric-row"><span>Experience Score</span><b id="experienceScore">0%</b></div>
+            <div class="progress"><span id="experienceBar"></span></div>
+
+            <div class="metric-row"><span>Project Score</span><b id="projectScore">0%</b></div>
+            <div class="progress"><span id="projectBar"></span></div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="panel glass3d">
+            <h3>Extracted Skills</h3>
+            <div id="dashSkillsBox" class="chips"></div>
+        </div>
+
+        <div class="panel glass3d">
+            <h3>Skill Gap Analysis</h3>
+            <div id="dashMissingSkillsBox" class="chips"></div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="panel glass3d">
+            <h3>AI Recommendations</h3>
+            <ul id="dashRecommendations"></ul>
+        </div>
+
+        <div class="panel glass3d">
+            <h3>Explainable AI Factors</h3>
+            <ul id="dashExplainability"></ul>
+        </div>
+    </div>
+
+    <div class="panel glass3d">
+        <h3>AI Summary</h3>
+        <p id="dashSummary" class="summary-text"></p>
+        <a id="dashReportLink" class="download-btn" target="_blank">Download PDF Report</a>
+    </div>
+
+</section>
+<div class="panel glass3d">
+    <h3>Career Journey Timeline</h3>
+    <canvas id="timelineChart"></canvas>
+</div>
+
+{% endblock %}

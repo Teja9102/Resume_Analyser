@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ResumeIQ | Career Intelligence</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<div class="particles">
+    {% for i in range(35) %}
+    <span></span>
+    {% endfor %}
+</div>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">IQ</div>
+            <div>
+                <h2>ResumeIQ</h2>
+                <p>Career Intelligence</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="/" class="nav-link">🏠 Analyze</a>
+            <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+            <a href="/assistant" class="nav-link">🤖 AI Assistant</a>
+        </nav>
+
+        <div class="sidebar-card">
+            <div class="pulse"></div>
+            <div>
+                <h4>AI Engine Online</h4>
+                <p>LLM + NLP + Matching</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+<div id="aiLoading" class="ai-loading hidden">
+    <div class="loader-card">
+        <div class="brain">🧠</div>
+        <h2>Analyzing Resume</h2>
+        <p>Extracting skills, matching job role, calculating ATS score...</p>
+        <div class="bars">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

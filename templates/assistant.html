@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="page-header">
+    <span class="tag">🤖 AI Assistant</span>
+    <h1>Ask ResumeIQ Anything</h1>
+    <p>Get resume improvement tips, skill-gap advice, role-fit suggestions, and interview guidance.</p>
+</section>
+
+<div class="chat-shell glass3d">
+    <div id="chatBox" class="chat-box">
+        <div class="msg assistant">
+            Hi, I am ResumeIQ. Ask me how to improve your resume or prepare for interviews.
+        </div>
+    </div>
+
+    <div class="chat-input">
+        <input id="chatInput" type="text" placeholder="Ask: What skills should I add?">
+        <button id="voiceBtn" onclick="startVoice()" title="Voice Input">🎤</button>
+        <button id="clearBtn" onclick="clearChat()" title="Clear Chat" style="background: #ef4444;">🗑️</button>
+        <button id="exportBtn" onclick="exportChat()" title="Export Chat" style="background: #10b981;">💾</button>
+        <button onclick="sendChat()">➤</button>
+    </div>
+</div>
+
+{% endblock %}

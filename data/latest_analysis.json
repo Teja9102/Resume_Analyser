@@ -1,0 +1,90 @@
+{
+    "analysis_id": "74c79fa7-1da6-4248-bdd8-c0efe030e9b1",
+    "extracted_info": {
+        "skills": [
+            "Machine Learning",
+            "Python",
+            "SQL",
+            "machine learning"
+        ],
+        "organizations": [
+            "Customer Service",
+            "Machine Learning",
+            "CGPA",
+            "DDOS",
+            "Data Structures",
+            "SQL",
+            "NPTEL - Digital Forensics",
+            "Skills Python",
+            "Sarada Educational Institutions - 8.9 CGPA",
+            "MPC - 2017-2019"
+        ],
+        "emails": [
+            "Tejachowdary9102@gmail.com"
+        ],
+        "word_count": 306
+    },
+    "match": {
+        "similarity_score": 36.42,
+        "suitability_label": "Partial Match"
+    },
+    "score": {
+        "final_score": 40.55,
+        "keyword_score": 15.6,
+        "semantic_score": 36.42,
+        "skill_score": 66,
+        "experience_score": 45,
+        "project_score": 45,
+        "structure_score": 100,
+        "label": "Partial Match"
+    },
+    "recommendations": {
+        "missing_skills": [
+            "communication",
+            "data analysis",
+            "excel"
+        ],
+        "resume_improvements": [
+            "Add or improve missing job-related skills: communication, data analysis, excel",
+            "Customize the resume with important keywords from the job description.",
+            "Mention work experience, internships, or practical exposure more clearly.",
+            "Add strong project descriptions with tools, methods, and measurable outcomes.",
+            "Use measurable achievements such as accuracy, percentage improvement, time saved, or project impact."
+        ],
+        "career_suggestions": [
+            "Data Analyst",
+            "Machine Learning Engineer",
+            "Data Scientist"
+        ]
+    },
+    "llm_analysis": {
+        "summary": "The resume was analyzed using local AI logic, semantic matching, skill extraction, and scoring rules.",
+        "strengths": [],
+        "weaknesses": [
+            "The resume should include more role-specific technical skills.",
+            "The resume should include practical projects with measurable outcomes.",
+            "The resume does not clearly mention total years of experience."
+        ],
+        "missing_skills": [],
+        "career_recommendations": [
+            "Customize the resume for each job description.",
+            "Add measurable achievements and project outcomes.",
+            "Include missing skills required by the target role."
+        ],
+        "explanation": "Local mode combines extracted resume features, embeddings, and weighted ATS scoring."
+    },
+    "explainability": {
+        "decision_factors": [
+            "Semantic similarity score is 36.42%, showing contextual alignment between resume and job description.",
+            "Keyword score is 15.6%, based on important job description terms found in the resume.",
+            "Skill score is 66%, based on detected technical and soft skills.",
+            "Experience score is 45%, based on experience indicators found in the resume.",
+            "Project score is 45%, based on project-related content.",
+            "Structure score is 100%, based on resume completeness and section quality.",
+            "Missing skills reduced the final ATS score: communication, data analysis, excel"
+        ],
+        "score_interpretation": "Partial alignment. The resume needs stronger role-specific content."
+    },
+    "report_url": "/api/report/74c79fa7-1da6-4248-bdd8-c0efe030e9b1",
+    "report_path": "reports/generated/74c79fa7-1da6-4248-bdd8-c0efe030e9b1.pdf"
+}
